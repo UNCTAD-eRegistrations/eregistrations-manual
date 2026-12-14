@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sole proprietorship user guide</title>
+<meta name="claude:search" content="A step-by-step visual guide, laid out as a slide deck, showing how to register a sole proprietorship online on Lesotho's Digital Business Registrations portal. Each slide shows an annotated screenshot with numbered markers and matching notes, from creating an account to the officials' review. Similar to an illustrated user manual or onboarding walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f8,#0d1230);--card:light-dark(#fff,#161c44);--ink:light-dark(#1d2233,#eef0fa);--mute:light-dark(#5b6178,#aab0cf);
+--blue:#2c3bb0;--blue2:light-dark(#2c3bb0,#8d98ff);--green:#3e9f62;--red:#e0352b;--line:light-dark(#e2e4ee,#283068)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw);background:var(--blue);color:#fff}
+header img{width:40px;height:40px;background:#fff;border-radius:50%;padding:3px;object-fit:contain}
+header b{font-weight:600}header span{opacity:.8;font-size:14px}
+header .n{margin-left:auto;font-size:14px;opacity:.9;white-space:nowrap}
+#deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(16px,3vw,40px) max(16px,4vw)}
+.s .in{max-width:1240px;margin:0 auto}
+.k{color:var(--blue2);font-weight:600;font-size:14px;margin:0 0 4px}
+h1,h2{line-height:1.08;margin:0 0 16px;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px)}
+.step{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}}
+.br{background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgb(20 30 90/.14);overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:light-dark(#eceef5,#1f2654);font-size:13px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:light-dark(#cfd3e2,#3a4380);flex:none}
+.bar u{text-decoration:none;margin-left:8px;background:var(--card);border-radius:6px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot{position:relative;line-height:0;background:#fff}
+.shot img{width:100%;height:auto;display:block}
+.dot{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:600 15px/30px Poppins,sans-serif;text-align:center;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #fff,0 3px 8px rgb(0 0 0/.3);border:0;padding:0}
+.dot.on{background:var(--blue);transform:translate(-50%,-50%) scale(1.15)}
+.dot.l{transform:translate(-115%,-50%)}.dot.l.on{transform:translate(-115%,-50%) scale(1.15)}
+@media(max-width:600px){.dot{width:24px;height:24px;font-size:13px;line-height:24px}}
+ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.notes li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:10px;cursor:default}
+ol.notes li.on{background:light-dark(#e9ecfb,#222a63)}
+ol.notes b{display:block;font-weight:600}
+ol.notes span{color:var(--mute);font-size:15px}
+ol.notes em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;text-align:center;line-height:30px}
+.tip{margin-top:14px;padding:12px 14px;border-radius:10px;background:light-dark(#e7f5ec,#143a28);font-size:15px}
+.tip b{color:light-dark(#2a7a49,#7fd6a0)}
+/* cover */
+.cover{background:var(--blue);color:#fff}
+.cover .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:100%}
+@media(max-width:860px){.cover .in{grid-template-columns:minmax(0,1fr)}}
+.cover .k{color:#b9c2ff}.cover p{font-size:17px;max-width:34em;opacity:.92}
+.cover .br{box-shadow:0 30px 60px rgb(0 0 30/.4);border:0}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:600;min-height:44px}
+.chap{background:var(--card)}
+/* contents */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:1fr;gap:12px;margin-top:8px}
+.toc button{align-content:start}
+.toc button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:44px}
+.toc button:hover{border-color:var(--blue2)}
+.toc strong{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:18px}
+.toc small{display:block;color:var(--mute);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px;color:var(--mute);font-size:15px}
+/* chapter divider */
+.div{background:var(--blue);color:#fff}
+.div .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.div .big{font-size:clamp(80px,14vw,170px);font-weight:700;line-height:1;color:#7f8cf0}
+.div p{font-size:18px;max-width:36em;opacity:.92}
+/* tables / cards */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h3{margin:0 0 10px;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;white-space:nowrap}
+.flow{display:grid;gap:8px;margin-top:6px}
+.flow div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.flow b{color:var(--blue2)}
+@media(max-width:600px){.flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tips b{display:block;margin-bottom:4px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.contact div{background:rgb(255 255 255/.1);border-radius:12px;padding:16px}
+.contact small{display:block;opacity:.75;font-size:14px}
+.contact b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.cover a{color:#fff}
+.fine{font-size:14px;opacity:.75}
+/* footer nav */
+footer{display:flex;align-items:center;gap:8px;padding:8px max(16px,2vw);background:var(--card);border-top:1px solid var(--line)}
+footer nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+footer nav button{flex:none;border:0;background:none;color:var(--mute);padding:8px 10px;border-radius:8px;font-size:14px;min-height:40px;white-space:nowrap}
+footer nav button.on{background:var(--blue);color:#fff}
+.arr{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.arr:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/obfc-logo.png" alt="OBFC">
+  <div><b>Digital Business Registrations</b><br><span>One Business Facilitation Centre · Lesotho</span></div>
+  <div class="n" id="cnt"></div>
+</header>
+<main id="deck" aria-live="polite"></main>
+<footer>
+  <button class="arr" id="prev" aria-label="Previous slide">‹</button>
+  <nav id="crumbs" aria-label="Chapters"></nav>
+  <button class="arr" id="next" aria-label="Next slide">›</button>
+</footer>
+<script>
+{
+const P='https://businessregistrations.gov.ls';
+const chapters=[
+ {id:'account',t:'Create the account',d:'The client signs up, logs in and verifies their identity once.'},
+ {id:'start',t:'Start the application',d:'The client\'s dashboard and the Guide questions.'},
+ {id:'form',t:'Fill in the form',d:'Owner, business name, category, activities and office.'},
+ {id:'pay',t:'Documents and payment',d:'Upload the required files, and pay when a fee applies.'},
+ {id:'submit',t:'Submit and track',d:'The client sends the application and follows its status.'},
+ {id:'officials',t:'Behind the scenes',d:'How officers review the client\'s application.'},
+ {id:'result',t:'What the client receives',d:'Certificates, fees and help desk.'}];
+const steps=[
+ {c:'account',img:'login.jpg',url:'Login page',t:'Log in, or register the first time',narrow:1,
+  d:[[15,45,'Email','The address the client uses for every application.'],[15,55,'Password','The eye icon shows what is typed.'],[74,62,'Forgot password?','Reset it by email.'],[16,69,'Login','Opens the client\'s dashboard.'],[16,84,'Register','New user: the client creates an account, then clicks the link sent by email.']],
+  tip:'One account covers all the client\'s businesses and applications.'},
+ {c:'account',img:'verify-identity.jpg',url:'/verify-identity',t:'Verify the client\'s identity',
+  d:[[4,41,'Nationality and ID document','National ID or passport.'],[50.5,41,'ID number','Exactly as printed on the document.'],[74,41,'Date of birth','Must match the ID.'],[2.5,90,'Start identity verification','The client scans the QR code with a phone, takes a photo of the ID and a selfie.']],
+  tip:'It takes less than 2 minutes. OBFC staff can help the client at the office if needed.'},
+ {c:'start',img:'dashboard.jpg',url:'/',t:'The client\'s dashboard',
+  d:[[19,35,'My Applications','All the client\'s applications and their status.','c'],[29,32,'Manage your businesses','The client\'s sole proprietorships and companies, to renew or update.'],[77.5,32,'Register a business','Starts a new application.'],[29,74.5,'Licences & activities','The licences linked to the client\'s businesses.']],
+  tip:'Registered businesses and licences appear here once the application is processed.'},
+ {c:'start',img:'guide.jpg',url:'/services/register-a-business',t:'The Guide: what does the client want to register?',
+  d:[[35,24,'Four tabs','Guide, Form, Documents, Send.','c'],[40,48,'Sole Proprietorship','Or Company, or Other.','c'],[33,66,'One per person','A person can own one sole proprietorship. A client who already has one can only apply for someone else.','c'],[21,87,'Authorisation','Applying for someone else? The client uploads the owner\'s letter of authorisation.','c'],[82,37,'Business types','A reminder of the difference with a company.','c']],
+  tip:'The answers decide which sections, documents and fees apply. Start application opens the Form.'},
+ {c:'form',img:'scan-id.jpg',url:'/services/register-a-business',t:'Upload the owner\'s ID',
+  d:[[12,35.7,'Form sections','Owner, Business name, Sole proprietorship.','c'],[31,49,'Automatic data extraction','The key details are read from the ID automatically, including fields the client does not see.'],[31,71,'Upload the ID','JPG, JPEG, PDF or PNG, up to 3 MB.']],
+  tip:'Use a clear, complete copy: a blurred photo means typing the details by hand.'},
+ {c:'form',img:'owner.jpg',url:'/services/register-a-business',t:'Check the owner\'s details',
+  d:[[31,17,'Review details','Complete any field that could not be filled automatically.'],[29,35,'Name and gender','As on the ID document.'],[62.5,48.7,'National ID number','A Lesotho ID number has exactly 12 digits.'],[79,51,'TIN check','The platform looks up the owner\'s tax number automatically.'],[29,67,'Personal TIN available?','Answer No if the owner has none yet.']],
+  tip:'Sample data: Lerato Mokoena is a fictitious owner.'},
+ {c:'form',img:'owner-address.jpg',url:'/services/register-a-business',t:'The owner\'s residential address',
+  d:[[29,59,'Address in Lesotho?','Yes for a local address, No for an address abroad.'],[29,77,'Village and street','Or the chief\'s name.'],[29,90.5,'District, town, postal address','Pick from the lists, then add a landmark.']],
+  tip:'Phone number and email come next: use contacts the owner really reads.'},
+ {c:'form',img:'business-name.jpg',url:'/services/register-a-business',t:'Check the business name',
+  d:[[31,49,'What is the business name?','The name the business trades under, instead of the owner\'s own name.'],[32,85.6,'Proposed name','The client types the name they want.'],[62.7,85.6,'Check availability','Searches the registry at once.'],[32,94,'Result','Available names are confirmed here.']],
+  tip:'Names that suggest a link with a public body (National, Royal, United Nations…) are refused unless authorised.'},
+ {c:'form',img:'category.jpg',url:'/services/register-a-business',t:'Business category',
+  d:[[31,49,'What is the business category?','MSME up to LSL 5 million turnover, Large Business above.'],[29,79.5,'Turnover','Expected annual turnover, in LSL.'],[51.5,79.5,'Number of employees','Expected number of workers.']],
+  tip:'The category sets the Business ID and licensing fees.'},
+ {c:'form',img:'activity.jpg',url:'/services/register-a-business',t:'Add the activities',
+  d:[[32,17,'Sector and activity','Pick the sector, then the exact activity.'],[32,30.4,'Profile','Retailer, wholesaler, producer, distributor…'],[32,52.5,'Licence and fees','The licence needed and its fees show automatically.'],[32,89.5,'Business name for the activity','Optional: a separate trading name for this activity.']],
+  tip:'Some activities ask an extra question, such as butchery for meat processing.'},
+ {c:'form',img:'activity-docs.jpg',url:'/services/register-a-business',t:'Documents for the activity',
+  d:[[32,60,'Additional documents','Each activity can require its own documents for the licence.'],[32,76.5,'Required files','A red dot marks a required document.']],
+  tip:'Register activity adds it to the list, then the client adds the next one.'},
+ {c:'form',img:'office.jpg',url:'/services/register-a-business',t:'Registered office',
+  d:[[29,17.6,'Registered office','Village and street or chief\'s name.'],[29,38.5,'District, town, address','With a landmark to find the place.'],[29,52,'Contacts','Phone and email of the office.'],[29,75.6,'Place of business','Same as the registered office, or another address.']]},
+ {c:'form',img:'branches.jpg',url:'/services/register-a-business',t:'Branches, then the next page',
+  d:[[29,10.6,'Place of business','Answer Yes or No.'],[29,53,'Branches','Yes if the business will operate from other locations: each branch adds a fee.'],[80,91.4,'Go to next page','Opens the Documents tab.']],
+  tip:'Previous goes back without losing anything.'},
+ {c:'pay',img:'documents.jpg',url:'/services/register-a-business',t:'Documents, then payment',
+  d:[[23,49.3,'Letter of authorisation','Required when the client applies for someone else.','c'],[74.3,76,'Go to payment','Checks the application, then opens the Payment tab, or Send when there is nothing to pay.']],
+  tip:'If anything is missing, a Validation errors box lists it and the button does not go further.'},
+ {c:'pay',img:'no-licence.jpg',url:'/services/register-a-business',t:'Case 1: Basotho owner, no licence',
+  d:[[32,10.5,'An activity without licence','Here: 0113, growing of vegetables.'],[62,10.5,'No licence, no fee','The licence type and fee columns stay empty.','c'],[56.5,20.5,'Add activity','Add up to 5 activities. Each one can change the case.']],
+  tip:'The owner is a citizen of Lesotho and no activity needs a licence: there is nothing to pay. There is no Payment tab, and Go to payment goes straight to Send.'},
+ {c:'pay',img:'payment.jpg',url:'/services/register-a-business',t:'Case 2: Basotho owner with a licence',
+  d:[[31,30,'Payment tab','Appears as soon as one activity needs a licence.','c'],[25,37,'No refund policy','Fees are not refunded once the application is submitted.','c'],[50,77,'Fees','Here: Industrial licence, LSL 50 application + LSL 50 licensing.','c'],[88,86.3,'Total to pay','The sum of all fees for the client\'s activities.']],
+  tip:'A foreign owner also gets this page, licence or not. How to pay is explained just below the fees.'},
+ {c:'pay',img:'how-to-pay.jpg',url:'/services/register-a-business',t:'How to pay',
+  d:[[27.5,38,'Pay at OBFC Cashier','Online payment is not available yet.','c'],[72,46,'Bank transfer or cashier','Transfer the fees, or pay at the OBFC cashier office by cash, credit/debit card or bank deposit slip.','c'],[62,74,'Ministry account','For a bank deposit slip, first deposit the fees into this account.','c'],[82,93,'Go to send page','Opens the Send tab once the client has paid.']],
+  tip:'The cashier is at the One-Stop Business Facilitation Centre, LNDC Phase II 1st floor, Kingsway Road, Maseru.'},
+ {c:'submit',img:'send.jpg',url:'/services/register-a-business',t:'Declare and submit',
+  d:[[38,21.7,'User rights','When applying for someone else, the client chooses whether they also manage the business.','c'],[19,58.6,'Yes or No','The owner gets full rights in any case, once they create an account.','c'],[19,77,'Declaration','Ticking the box is the client\'s signature.','c'],[80,20.5,'What\'s next?','Certificates are issued automatically once approved.','c']],
+  tip:'Nothing is processed until the client clicks Submit application.'},
+ {c:'submit',img:'my-applications.jpg',url:'/',t:'Follow the application',
+  d:[[20,35,'My Applications','Every application the client started.','c'],[31,45.4,'Service and business','Here: Register a business, Maluti Demo Crafts.'],[89.4,53.8,'Status','Draft until submitted, then Pending, Processed or Returned for correction.'],[91,58.6,'Delete a draft','Only drafts that were never submitted.']],
+  tip:'The client gets an email at each step, and when a correction is requested.'},
+ {c:'officials',img:'permit-role.jpg',url:'Back office',t:'Ministry of Trade: business permit',
+  d:[[26,17,'One role per step','Each official only sees the applications of their role.'],[8,29,'The application','Name, status and date of receipt.'],[88,29,'Application history','Every action, with its author and time.'],[1.5,92,'Request corrections','Sends it back to the client with a reason.'],[86,92,'Approve application','Moves it to the next step.']],
+  tip:'This step only applies when the owner is not a citizen of Lesotho.'},
+ {c:'officials',img:'business-id.jpg',url:'Back office',t:'Business Registry: Business ID',
+  d:[[2.5,42,'Legal name','The registrar checks availability again.'],[2.5,81,'Business names','One line per activity name, approved one by one.'],[1.5,96,'Request corrections','With a comment for the client.'],[87.5,96,'Approve application','Issues the Business ID.']],
+  tip:'The Business ID is needed before any licence can be issued.'},
+ {c:'officials',img:'licences.jpg',url:'Back office',t:'Ministry of Trade: licences',
+  d:[[4,40,'Trading activities','With the fee for each licence.'],[91,40,'Edit','The officer can adjust an activity.'],[4,77,'Comments','A note for the approving officer.'],[84,94,'Approve application','Issues the trading or industrial licence.']],
+  tip:'Once every step is approved, certificates go to the client\'s dashboard.'}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chIdx=id=>chapters.findIndex(c=>c.id===id);
+const slides=[];
+
+slides.push({c:null,h:`<section class="s cover"><div class="in"><div>
+ <p class="k">OBFC team guide · Register a business</p>
+ <h1>How clients register a sole proprietorship online</h1>
+ <p>The client's journey on Lesotho's Digital Business Registrations portal, step by step: one application gives the client a Business ID, business permit and licences, without visiting an office.</p>
+ <button class="go" data-go="1">Start the guide ›</button>
+ <p class="fine">Start at ${esc(P.replace('https://',''))}</p></div>
+ <div class="br"><div class="bar"><i></i><i></i><i></i><u>${esc(P.replace('https://',''))}</u></div><div class="shot"><img src="img/guide.jpg" alt="The Guide tab of Register a Business"></div></div>
+</div></section>`});
+
+slides.push({c:null,h:`<section class="s"><div class="in">
+ <p class="k">Contents</p><h2>Seven chapters, from the client's first login to the certificates</h2>
+ <div class="toc">${chapters.map((c,i)=>`<button data-ch="${c.id}"><strong>${i+1}</strong><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span></button>`).join('')}</div>
+ <div class="how"><div><b>Red markers</b><br>Numbers on each screenshot match the notes beside it. Hover or tap a marker to highlight its note.</div><div><b>Move around</b><br>Arrow keys, the ‹ › buttons, or swipe. The chapter bar at the bottom jumps straight to a chapter.</div><div><b>Sample data</b><br>The application shown is fictitious: owner Lerato Mokoena, business Maluti Demo Crafts.</div></div>
+</div></section>`});
+
+chapters.forEach((ch,ci)=>{
+ slides.push({c:ch.id,h:`<section class="s div"><div class="in"><div class="big">${ci+1}</div><h2>${esc(ch.t)}</h2><p>${esc(ch.d)}</p></div></section>`});
+ steps.filter(s=>s.c===ch.id).forEach((s,k,arr)=>{
+  slides.push({c:ch.id,h:`<section class="s"><div class="in">
+   <p class="k">${ci+1} · ${esc(ch.t)} — step ${k+1} of ${arr.length}</p><h2>${esc(s.t)}</h2>
+   <div class="step"${s.narrow?' style="grid-template-columns:minmax(0,.8fr) minmax(0,1fr)"':''}>
+    <div class="br"><div class="bar"><i></i><i></i><i></i><u>${esc(s.url.startsWith('/')?P.replace('https://',''):s.url)}</u></div>
+     <div class="shot"><img src="img/${s.img}" alt="${esc(s.t)}" loading="lazy">${s.d.map((d,j)=>`<button class="dot${d[0]>=6&&d[4]!=='c'?' l':''}" data-n="${j}" style="left:${d[0]}%;top:${d[1]}%" aria-label="${j+1}: ${esc(d[2])}">${j+1}</button>`).join('')}</div></div>
+    <div><ol class="notes">${s.d.map((d,j)=>`<li data-n="${j}"><em>${j+1}</em><div><b>${esc(d[2])}</b><span>${esc(d[3])}</span></div></li>`).join('')}</ol>
+     ${s.tip?`<p class="tip"><b>Good to know</b> ${esc(s.tip)}</p>`:''}</div>
+   </div></div></section>`});
+ });
+});
+
+const k=chIdx('result');
+slides.push({c:'result',h:`<section class="s"><div class="in">
+ <p class="k">7 · What the client receives</p><h2>Most applications are processed within 2 to 3 business days</h2>
+ <div class="grid2">
+  <div class="box"><h3>Documents issued</h3><table>
+   <tr><th>Document</th><th>Issued by</th></tr>
+   <tr><td>Business ID certificate</td><td>Business Registry</td></tr>
+   <tr><td>Business permit</td><td>Ministry of Trade and Industry</td></tr>
+   <tr><td>Trading licence</td><td>Ministry of Trade and Industry</td></tr>
+   <tr><td>Industrial licence</td><td>Ministry of Trade and Industry</td></tr></table>
+   <p class="fine" style="margin-bottom:0">The platform works out which licences apply from the client's activities.</p></div>
+  <div class="box"><h3>Fees</h3>
+   <div class="flow" style="margin:0">
+    <div><b>Business ID</b><span>Free for citizens of Lesotho. Foreign owners pay a fee set by the category: MSME (turnover up to LSL 5 million) or Large Business.</span></div>
+    <div><b>Licences</b><span>An application fee and a licensing fee for each licence the activities need, shown as they are added.</span></div>
+    <div><b>Branches</b><span>A fee for each additional branch.</span></div>
+   </div>
+   <p class="fine" style="margin-bottom:0">The total is calculated from the client's answers and shown on the Payment tab. No Payment tab means there is nothing to pay.</p></div>
+ </div></div></section>`});
+slides.push({c:'result',h:`<section class="s cover"><div class="in" style="grid-template-columns:minmax(0,1fr)"><div>
+ <p class="k">Need help?</p><h2 style="font-size:clamp(30px,4.5vw,48px)">Where to send clients for help</h2>
+ <div class="contact">
+  <div><small>Phone</small><b>+266 223 246 67</b></div>
+  <div><small>Email</small><b>support@trade.gov.ls</b></div>
+  <div><small>In person</small><b>One-Stop Business Facilitation Centre, LNDC Phase II 1st floor, Kingsway Road, Maseru 100</b></div>
+ </div>
+ <p>Clients start their application at <a href="${P}">${esc(P.replace('https://',''))}</a></p>
+ <button class="go" data-go="0">Back to the start</button></div></div></section>`});
+
+const deck=document.getElementById('deck'),crumbs=document.getElementById('crumbs'),cnt=document.getElementById('cnt');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+deck.innerHTML=slides.map(s=>s.h).join('');
+crumbs.innerHTML=`<button data-go="1">Contents</button>`+chapters.map((c,i)=>`<button data-ch="${c.id}">${i+1} ${esc(c.t)}</button>`).join('');
+const secs=[...deck.children];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
+const goCh=id=>go(slides.findIndex(s=>s.c===id));
+const show=i=>{cur=i;const c=slides[i].c;cnt.textContent=`${i+1} / ${secs.length}`;prev.disabled=i===0;next.disabled=i===secs.length-1;
+ crumbs.querySelectorAll('button').forEach(b=>{const on=b.dataset.ch?b.dataset.ch===c:(i===1);b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ const h=c?'#'+c:'';if(location.hash!==h)try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(secs.indexOf(e.target))}),{root:deck,threshold:.6});
+secs.forEach(s=>io.observe(s));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ch]');if(!b)return;b.dataset.ch?goCh(b.dataset.ch):go(+b.dataset.go)});
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const hl=(sec,n)=>sec.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',n!==null&&x.dataset.n===n));
+deck.addEventListener('pointerover',e=>{const t=e.target.closest('.dot,ol.notes li');if(t)hl(t.closest('.s'),t.dataset.n)});
+deck.addEventListener('pointerout',e=>{const t=e.target.closest('.dot,ol.notes li');if(t)hl(t.closest('.s'),null)});
+deck.addEventListener('focusin',e=>{const t=e.target.closest('.dot');if(t)hl(t.closest('.s'),t.dataset.n)});
+const start=()=>{const id=location.hash.slice(1);const i=id?slides.findIndex(s=>s.c===id):-1;if(i>0)secs[i].scrollIntoView({block:'nearest',inline:'start'});show(i>0?i:0)};
+window.addEventListener('hashchange',()=>{const i=slides.findIndex(s=>s.c===location.hash.slice(1));if(i>=0&&slides[cur].c!==location.hash.slice(1))go(i)});
+start();
+}
+</script>
+</body>
+</html>
