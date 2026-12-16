@@ -187,6 +187,7 @@ details[open] .chev { transform: rotate(90deg); }
 .t-System { background: var(--red-bg); color: var(--red-acc); }
 .t-User { background: var(--teal-bg); color: var(--teal-acc); }
 .t-Config { background: var(--blue-bg); color: var(--blue-acc); }
+.t-Policy { background: rgba(109,40,217,0.07); color: #6d28d9; }
 .t-Rights { background: var(--navy-bg); color: var(--navy); }
 .t-who { background: var(--gray-100); color: var(--gray-600); }
 
@@ -237,7 +238,8 @@ ol.steps li::before {
 .open-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px; border-bottom: 1px solid var(--gray-100); font-size: 14px; font-weight: 600; color: var(--text); }
 .open-item:last-child { border-bottom: 0; }
 .open-item .what { min-width: 0; }
-.open-item .what span { display: block; color: var(--gray-500); font-size: 13px; font-weight: 400; margin-top: 2px; }
+.open-item .what .tags { margin-top: 8px; }
+.open-item .what .desc { display: block; color: var(--gray-500); font-size: 13px; font-weight: 400; margin-top: 2px; }
 .owner { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; padding: 3px 9px; border-radius: 4px; background: var(--navy-bg); color: var(--navy); align-self: start; }
 
 /* ── FOOTER ── */
@@ -273,9 +275,9 @@ ol.steps li::before {
   </h1>
   <p class="hero-lead">Known issues reported on the business registration platform and how to solve them. Built from the requests raised in the DBR Support and DBR Helpdesk WhatsApp groups.</p>
   <div class="stats">
-    <span><b>17</b> problems and solutions</span>
-    <span><b>53</b> requests reviewed</span>
-    <span>6 Oct – 13 Nov 2026</span>
+    <span><b>23</b> problems and solutions</span>
+    <span><b>78</b> requests reviewed</span>
+    <span>6 Oct – 15 Dec 2026</span>
   </div>
 </div>
 
@@ -299,7 +301,7 @@ ol.steps li::before {
   <section aria-labelledby="open-h">
     <div class="section-head">
       <h2 id="open-h">Open points and known limitations</h2>
-      <p>Not solved yet on 13 Nov 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
+      <p>Not solved yet on 15 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
     </div>
     <div class="open-list" id="open"></div>
   </section>
@@ -319,13 +321,13 @@ ol.steps li::before {
 </div>
 
 <script>
-const TYPES = ["Connectivity", "System", "User", "Config", "Rights"];
-const TYPE_LABEL = { Connectivity: "Connectivity", System: "System bug", User: "User error", Config: "Configuration", Rights: "Access rights" };
+const TYPES = ["Connectivity", "System", "User", "Config", "Policy", "Rights"];
+const TYPE_LABEL = { Connectivity: "Connectivity", System: "System bug", User: "User error", Config: "Configuration", Policy: "Policy decision", Rights: "Access rights" };
 
 const KB = [
 {
   id: "1", type: "Connectivity", who: "Support team",
-  title: "RSL bot error or timeout",
+  title: "RSL not responding (bot timeout)",
   symptom: "File stuck in a BOT Problem RSL role (Create TIN, Directors, TIN registration). Staff retry several times.",
   services: "Register a business (SP and Company)",
   errors: ["Automatic validation failed: Bot timeout!", "Error sending information to the service"],
@@ -335,14 +337,15 @@ const KB = [
     "If a retry returns a readable error (for example 'already has a TIN'), follow the solution for that error.",
     "If every file fails, the RSL API is down. Report it in DBR Support so UNCTAD can ask RSL to restart it.",
     "When RSL is back, restart the stuck files from their problem role.",
-    "Companies with more than one director without a TIN used to always time out. A fix was implemented and this should no longer happen: if it does, report the file in DBR Support."
+    "Companies with more than one director without a TIN used to always time out. A fix was implemented and this should no longer happen: if it does, report the file in DBR Support.",
+    "If only one older file keeps failing while new files pass, it may still use the bot settings from when it was created. Report it in DBR Support so UNCTAD can push it forward."
   ],
   escalate: "All files failing, or the same file timing out after 3 retries over a day.",
-  cases: [["S02","Solved"],["S08","Solved"],["S12","Solved"],["S13","Solved"],["H16","Solved"]]
+  cases: [["S02","Solved"],["S08","Solved"],["S12","Solved"],["S13","Solved"],["H16","Solved"],["S36","Solved"],["S38","Solved"],["S49","Solved"],["S50","Solved"]]
 },
 {
   id: "2", type: "System", who: "UNCTAD",
-  title: "eRegistrations microservice not responding",
+  title: "Many files failing at once with an HTML error (eRegistrations service down)",
   symptom: "Most applications fail at Create TIN or Create natural person; TIN not auto-filled; clients do not receive documents.",
   services: "All services",
   errors: ["HTML-type error text in the applicant history, on many files at once"],
@@ -356,38 +359,23 @@ const KB = [
   cases: [["H01","Solved"],["S03","Solved"]]
 },
 {
-  id: "3", type: "User", who: "Officer",
-  title: "Applicant already has a TIN in RSL",
-  symptom: "After retries, RSL returns a readable error saying the person is already registered for a TIN.",
+  id: "3", type: "User", who: "Officer + Support team",
+  title: "Applicant already registered in RSL",
+  symptom: "RSL says the person already has a TIN or that their ID number is already registered. The file is stuck in a BOT Problem role (Create natural person or RSL), or RSL rejects it after it was pushed through.",
   services: "Register a business (SP and Company)",
-  errors: ["ID already has a TIN", "Bot timeout (first attempts), then the real error"],
+  errors: ["ID already has a TIN", "Lesotho Identification Number is already registered in another registration form", "Bot timeout (first attempts), then the real error"],
   steps: [
-    "Retry the bot until RSL returns a readable error.",
+    "Read the error in the BOT Problem role. If it is only a timeout, retry the bot until RSL returns a readable error.",
     "If it says the person already has a TIN, check the TIN in RSL.",
-    "Send the file back for correction. Ask the applicant to enter the existing TIN for every director or owner.",
+    "If it says the ID number is already registered in another registration form, search for other applications with the same ID number to find the existing TIN. If there is no other application, report the file in DBR Support.",
+    "Send the file back for correction. Ask the applicant to answer that they already have a TIN and to enter it. Check the TIN of every director or owner, and of the spouse when one is declared.",
     "Process the resubmitted file normally."
   ],
-  note: "A fix now stops the system from creating a TIN for a person who already has one, whatever the applicant answers to the TIN question. Still tell applicants that declaring 'no TIN' when they have one delays approval.",
-  cases: [["S04","Solved"]]
+  note: "A fix now stops the system from creating a TIN for a person who already has one, whatever the applicant answers to the TIN question. Still tell applicants that declaring 'no TIN' when they have one delays approval. On 8 Dec 2026 one file still reached Create TIN because the TIN check did not start while the applicant filled in the form: the solution is the same, send it back. The root cause of the 'already registered in another registration form' message has not been fully explained yet.",
+  cases: [["S04","Solved"],["H28","Solved"],["S39","Pending"],["S46","Pending"],["S10","Solved"]]
 },
 {
-  id: "4", type: "System", who: "Support team",
-  title: "Lesotho ID already registered in RSL",
-  symptom: "File stuck in BOT Problem Create natural person, or rejected by RSL after it was pushed through.",
-  services: "Register a business (SP)",
-  errors: ["Lesotho Identification Number is already registered in another registration form"],
-  steps: [
-    "Read the error in the BOT Problem Create natural person or RSL role.",
-    "The message means the person already exists in RSL from another application.",
-    "Search for other applications with the same ID number.",
-    "If you find one, send this file back for correction with the existing TIN.",
-    "If no other application exists, report the file in DBR Support."
-  ],
-  note: "The root cause has not been fully explained yet.",
-  cases: [["S10","Solved"]]
-},
-{
-  id: "5", type: "Config", who: "Support team",
+  id: "4", type: "Config", who: "Support team",
   title: "Directors' date of birth not calculated",
   symptom: "Company file stuck in BOT Problem RSL Directors.",
   services: "Register a business (Company)",
@@ -397,11 +385,11 @@ const KB = [
     "If they are all filled, the computed date field did not render. Restart the bot step.",
     "If it still fails, post the file link in DBR Support so the file can be unlocked."
   ],
-  note: "A fix was published live and is being monitored. It happened again on 12 Nov 2026 on a company file (directors' TIN step). See the open points.",
-  cases: [["S17","Solved"],["S30","Pending"]]
+  note: "A fix is live. The last case, on 12 Nov 2026, was corrected the same day. Two other files failed at the directors' TIN step that day because of the country code for Canada; they were corrected too. Report any new case in DBR Support.",
+  cases: [["S17","Solved"],["S30","Solved"]]
 },
 {
-  id: "6", type: "System", who: "Support team",
+  id: "5", type: "System", who: "Support team",
   title: "Certificate missing the registration number or activities",
   symptom: "The Business ID certificate is generated but the registration number and the activities are empty.",
   services: "Register a business (SP)",
@@ -416,7 +404,7 @@ const KB = [
   cases: [["S01","Solved"],["H05","Solved"],["S20","Solved"]]
 },
 {
-  id: "7", type: "System", who: "Support team (GDB)",
+  id: "6", type: "System", who: "Support team (GDB)",
   title: "Missing expiry date on the Business ID",
   symptom: "Certificate shows no expiry date. Editing the Business ID only puts today's date. The Correction service alone does not fix it.",
   services: "Register a business (SP)",
@@ -430,7 +418,7 @@ const KB = [
   cases: [["S06","Solved"],["H07","Solved"],["H10","Solved"],["S11","Solved"]]
 },
 {
-  id: "8", type: "System", who: "Support team",
+  id: "7", type: "System", who: "Support team",
   title: "File stuck: find its role and restart it",
   symptom: "Applicant says the application was approved but no Business ID or document arrived. Or the file does not move.",
   services: "Register a business (SP and Company)",
@@ -438,14 +426,15 @@ const KB = [
   steps: [
     "Open the file and check which role it is in (Create payments, a BOT role or a problem role).",
     "If it is in a problem role, read the error and restart the file from that role.",
+    "In BOT Problem Upload certificates, the file may only need an approval. The button is in the problem role itself, not in Validate Business ID, and only OBFC roles without a district unit (managers) can see it.",
     "Check that the Business ID and the certificate were created.",
     "Check whether the applicant already has a Business ID from an earlier application (it has happened that the Business ID was issued months before).",
     "If it fails again with the same error, post the file link and the error in DBR Support."
   ],
-  cases: [["H06","Solved"],["S05","Solved"],["S07","Solved"],["H22","Solved"],["H23","Solved"]]
+  cases: [["H06","Solved"],["S05","Solved"],["S07","Solved"],["H22","Solved"],["H23","Solved"],["S34","Solved"]]
 },
 {
-  id: "9", type: "User", who: "Support team (GDB)",
+  id: "8", type: "User", who: "Support team (GDB)",
   title: "Rejected file: clean up entries in GDB",
   symptom: "An officer rejected a file (often one returned from the RSL bot role). The applicant has no Business ID and the system blocks a new application.",
   services: "Register a business (SP)",
@@ -461,7 +450,7 @@ const KB = [
   cases: [["S18","Solved"],["S21","Solved"],["S28","Solved"]]
 },
 {
-  id: "10", type: "User", who: "Officer + UNCTAD",
+  id: "9", type: "User", who: "Officer + UNCTAD",
   title: "Wrong receipt: file on the applicant side or the officer side",
   symptom: "The receipt uploaded belongs to another business or is not the right document.",
   services: "Register a business (Company)",
@@ -477,7 +466,7 @@ const KB = [
   cases: [["S14","Pending"],["S15","Pending"]]
 },
 {
-  id: "11", type: "Config", who: "Support team",
+  id: "10", type: "Policy", who: "Support team",
   title: "Wrong fee: 50% discount date",
   symptom: "Licence or amendment fee higher than expected (for example M100 instead of M50).",
   services: "Licences, Update business ID",
@@ -486,28 +475,30 @@ const KB = [
     "Check the submission date of the application, not the processing date.",
     "Files submitted before the 50% discount date pay the full fee. Files submitted after it pay the discounted fee.",
     "Check the scale against the fee table agreed with Licensing: application fee M50 (small) / M500 (large); licence fee M100 (small) / M3000 (large).",
-    "If the charged fee still does not match, report the file and the expected amount in DBR Support so the fee formula can be fixed."
+    "If the charged fee still does not match, report the file and the expected amount in DBR Support so the fee formula can be fixed.",
+    "To change the fee itself, an OBFC or Licensing manager sends the request to UNCTAD by email, with the Director of OBFC in copy."
   ],
   note: "The small/large industrial licence fees are still pending with MTIBD (Director of Industry).",
   cases: [["H04","Solved"],["H18","Solved"],["H21","Pending"]]
 },
 {
-  id: "12", type: "Config", who: "Support team + Licensing",
+  id: "11", type: "Policy", who: "Support team + Licensing",
   title: "Wrong or obsolete activity code",
   symptom: "Activity coded in the wrong ISIC division, code not in the catalogue, or a licensed activity paid only the registration fee.",
   services: "Register a business (SP)",
   errors: [],
   steps: [
-    "Compare the activity code on the Business ID with the ISIC catalogue and the Licensing list.",
+    "Compare the activity code on the Business ID with the current activity list (businessregistrations.gov.ls/business-activity) and the Licensing list.",
     "If the code is wrong or no longer in the catalogue, correct the activity on the Business ID (Update service, or GDB for issued IDs).",
     "If the activity needs a licence, check that the licence fee was charged. If not, agree with Licensing how the applicant pays it.",
-    "Send UNCTAD any code that is missing from the catalogue or wrongly marked as licensed or not licensed."
+    "Send UNCTAD any code that is missing from the catalogue or wrongly marked as licensed or not licensed.",
+    "To change the list itself (add an activity, change a fee or a requirement), an OBFC or Licensing manager sends the request to UNCTAD by email, with the Director of OBFC in copy."
   ],
-  note: "The sector and activity lists mixed ISIC Rev.4 and Rev.5 codes; all data were updated in November 2026. Still under review: 4679 coded instead of 4669 (wholesale of waste), waiting for Licensing.",
-  cases: [["H14","Solved"],["S27","Solved"],["S29","Pending"],["H25","Solved"]]
+  note: "The sector and activity lists mixed ISIC Rev.4 and Rev.5 codes; all data were updated in November 2026. The final list still has to come from OBFC and Licensing (see the open points).",
+  cases: [["H14","Solved"],["S27","Solved"],["S29","Pending"],["H25","Solved"],["H26","Solved"]]
 },
 {
-  id: "13", type: "User", who: "Officer / applicant",
+  id: "12", type: "User", who: "Officer / applicant",
   title: "Correct a name, address or activity after registration",
   symptom: "Surname, address, trading name or activities need to change on an issued Business ID.",
   services: "Correction, Update business ID",
@@ -522,7 +513,7 @@ const KB = [
   cases: [["H03","Solved"]]
 },
 {
-  id: "14", type: "User", who: "Support team + UNCTAD",
+  id: "13", type: "User", who: "Support team + UNCTAD",
   title: "'Apply for someone else' chosen by mistake",
   symptom: "On a returned file the mandatory Nationality field is disabled, or the business does not show on the applicant's dashboard.",
   services: "Register a business (SP)",
@@ -536,7 +527,7 @@ const KB = [
   cases: [["S23","Solved"]]
 },
 {
-  id: "15", type: "Config", who: "Support team (GDB)",
+  id: "14", type: "Config", who: "Support team (GDB)",
   title: "Applicant name added to the business name",
   symptom: "Applicant started as sole proprietor then switched to company; the company name includes their own name.",
   services: "Register a business (Company)",
@@ -550,7 +541,7 @@ const KB = [
   cases: [["S24","Solved"]]
 },
 {
-  id: "16", type: "Rights", who: "Support team (Keycloak)",
+  id: "15", type: "Rights", who: "Support team (Keycloak)",
   title: "Add a role to a user in Keycloak",
   symptom: "Officer needs licence review/validation rights, district reports, Data & Reports or Statistics.",
   services: "All services",
@@ -560,13 +551,14 @@ const KB = [
     "In Keycloak, open the user and add the role they need (for example licence review/validation for the district, or the 'Dashboard' realm role for Data & Reports).",
     "Keep 'default-role-ls'. Do not remove it when adding officer side access.",
     "Do not give operators 'super_mario': it has admin rights. Wait for the statistics-only role.",
-    "Ask the user to log out and in again, and confirm the access works."
+    "Ask the user to log out and in again, and confirm the access works.",
+    "If the role is assigned but does not show in the user's list, check that a file is waiting in that role. The file may still be at an earlier step, for example Validate inspection before Validate trading."
   ],
   note: "Access to Statistics currently requires admin rights; this is to be discussed with the OBFC director. The 'Dashboard' role also opens the applicant side, identity verification and registry data correction. A request to separate report rights from processing rights, and for stronger password rules, is open.",
-  cases: [["H17","Solved"],["H20","Solved"],["S25","Solved"]]
+  cases: [["H17","Solved"],["H20","Solved"],["S25","Solved"],["S43","Pending"]]
 },
 {
-  id: "17", type: "Config", who: "UNCTAD",
+  id: "16", type: "Config", who: "UNCTAD",
   title: "Manual Business ID numbering range",
   symptom: "A district office asks which Business ID numbers to use manually and where the system will start.",
   services: "Business ID numbering",
@@ -578,15 +570,116 @@ const KB = [
   ],
   note: "Ranges were given for Butha-Buthe, Mohale's Hoek, Leribe, Maseru and Qacha's Nek (21–29 Oct 2026).",
   cases: [["H13","Solved"]]
+},
+{
+  id: "17", type: "Policy", who: "Officer",
+  title: "Activity 4772: no licence fee, or file stuck at BOT Payment",
+  symptom: "An application with activity 4772 (Trader's Licence) is charged no fee, or stops at BOT Payment.",
+  services: "Licences",
+  errors: [],
+  steps: [
+    "Check that the activity is 4772 and when the file was created.",
+    "4772 is a licensed activity and has been subject to a fee since the evening of 2 Dec 2026, at the Director's request.",
+    "If the file was created before that, it cannot be fixed: ask the applicant to apply again with a new file.",
+    "If the file was created after that and still has no fee, report it in DBR Support."
+  ],
+  cases: [["S33","Solved"]]
+},
+{
+  id: "18", type: "User", who: "Support team (Keycloak)",
+  title: "Applicant cannot create an account: ID number already registered",
+  symptom: "The applicant tries to create an account and the system says their ID number is already used.",
+  services: "All services",
+  errors: ["This National ID Number is already registered to another account"],
+  steps: [
+    "The applicant already has an account, usually under another email address.",
+    "In Keycloak, search for the existing account with the applicant's ID number.",
+    "Tell the applicant which email address the account uses.",
+    "Ask the applicant to log in with that account instead of creating a new one."
+  ],
+  cases: [["S31","Solved"]]
+},
+{
+  id: "19", type: "User", who: "Officer",
+  title: "Applicant deleted the activities on a returned file",
+  symptom: "The file was sent back for correction, the applicant deleted the business activities and cannot add them again.",
+  services: "Register a business (Company)",
+  errors: [],
+  steps: [
+    "Deleted activities cannot be restored. Activities are locked after a send-back so that fees do not change once the payment is validated.",
+    "Ask the applicant to start a new application from scratch."
+  ],
+  note: "Prevention: when you send a file back, tell the applicant to change only what was requested and not to delete the activities.",
+  cases: [["S40","Solved"]]
+},
+{
+  id: "20", type: "System", who: "Support team",
+  title: "Form blocked by 'RSL Title is required'",
+  symptom: "The applicant cannot continue on the form because of a validation error on a field called RSL Title.",
+  services: "Register a business (SP)",
+  errors: ["RSL Title is required"],
+  steps: [
+    "A fix was published on 3 Dec 2026.",
+    "Ask the applicant to refresh the page, then fill in Marital status.",
+    "If the error is still there, ask the applicant to start a new file.",
+    "If a new file shows the same error, report it in DBR Support."
+  ],
+  cases: [["S44","Solved"]]
+},
+{
+  id: "21", type: "System", who: "Support team + UNCTAD",
+  title: "Wrong TIN on the Business ID",
+  symptom: "RSL returns the applicant's tax clearance application because the TIN on the Business ID belongs to someone else, or because the applicant already had another TIN.",
+  services: "Register a business (SP)",
+  errors: [],
+  steps: [
+    "Check in RSL who the TIN on the Business ID belongs to.",
+    "If it belongs to someone else, report the file in DBR Support so the wrong TIN can be deleted from the database.",
+    "If the applicant already had another TIN, report the file in DBR Support so the TIN on the Business ID can be corrected. This can happen when the existing TIN was issued under another ID number, because the RSL check then finds nothing.",
+    "If the applicant has no TIN, ask them to get one from RSL directly."
+  ],
+  note: "A TIN belonging to someone else was seen once, on 1 Dec 2026. The cause is not known.",
+  cases: [["S41","Solved"],["S37","Solved"]]
+},
+{
+  id: "22", type: "Config", who: "Support team",
+  title: "Company extract not on the applicant's dashboard",
+  symptom: "The company is approved but the applicant cannot find the company extract, or says it was never received.",
+  services: "Register a business (Company)",
+  errors: [],
+  steps: [
+    "The extract now appears in two places after approval: on the applicant's dashboard and as a link in the confirmation email.",
+    "For a company approved before the fix, ask the applicant to open the link in the confirmation email.",
+    "If the applicant has no email or the link is missing, report the file in DBR Support."
+  ],
+  note: "Cause: the step that saves the extract to the dashboard was missing, so the extract was only in the email. It has been added back.",
+  cases: [["S32","Solved"]]
+},
+{
+  id: "23", type: "System", who: "Support team (GDB)",
+  title: "Applicants asked again to verify their identity",
+  symptom: "An applicant who is already verified gets the 'Verify your identity' screen again and cannot reach their applications, including files returned for correction.",
+  services: "All services",
+  errors: ["Verify your identity"],
+  steps: [
+    "Check whether several applicants have the problem at the same time. If so, it is not a problem with one person's ID.",
+    "In GDB, open User rights management and select 'Any CAS user' (last in the list).",
+    "Check its API rights. If they were reset, the system can no longer read the applicant's verification status.",
+    "Restore only the rights that were there before. If you are not sure which ones, ask UNCTAD in DBR Support.",
+    "Ask the applicant to log in again and confirm that they can open their applications."
+  ],
+  note: "Cause on 15 Dec 2026: the rights of 'Any CAS user' had been reset in GDB, so the bot that reads the verification status returned nothing. Do not change the rights of this user without checking with UNCTAD first.",
+  cases: [["S52","Solved"]]
 }
 ];
 
 const OPEN = [
-  ["Directors' TIN fails for Canadian nationals", "Country-code conflict for Canada at the Create directors TIN step: RSL to confirm whether the code exists on their side. Files affected on 12 Nov 2026.", "RSL"],
-  ["Directors' date of birth sent to RSL is not calculated", "A fix was published live and is being monitored. Report any new case in DBR Support (see problem 5).", "UNCTAD"],
+  ["Business ID file shows 'Internal Server Error'", "One file at Review Business ID, reported on 2 Dec 2026. UNCTAD is checking the cause.", "UNCTAD"],
+  ["One sole proprietorship file loops at the RSL step", "The file cannot be processed because it triggers an endless loop in BOT Problem RSL sole proprietorship. The other files reported on 30 Nov 2026 were handled.", "UNCTAD"],
+  ["List of activities to use", "OBFC and Licensing need to send UNCTAD the final list of activities the system should use. Until then, no activity is added or changed.", "OBFC + Licensing", "Policy"],
+  ["Inspectors see files from all districts", "A filter by district is ready but was not live on 4 Dec 2026. The team is collecting the inspectors' login emails to assign the roles.", "OBFC + UNCTAD"],
   ["Certificate of Business name lists activities", "OBFC asked for the business name only, like the old certificate. UNCTAD emailed OBFC to confirm the change they want, while advising to keep the certificate as it is. Waiting for OBFC.", "OBFC"],
-  ["Industrial licence fees (small / large) still wrong", "Pending with MTIBD (Director of Industry).", "MTIBD"],
-  ["Activity 4679 coded instead of 4669 (wholesale of waste)", "4679 is no longer in the catalogue and 4669 is not marked as licensed. Waiting for Licensing to review the list.", "Licensing"],
+  ["Industrial licence fees (small / large) still wrong", "Pending with MTIBD (Director of Industry).", "MTIBD", "Policy"],
   ["Access to Statistics requires admin rights", "To be discussed with the OBFC director. A statistics-only role has been requested.", "OBFC"]
 ];
 
@@ -594,7 +687,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const anchor = id => "problem-" + id;
 
-$("#open").innerHTML = OPEN.map(([h, b, o]) => `<div class="open-item"><div class="what">${esc(h)}<span>${esc(b)}</span></div><span class="owner">${esc(o)}</span></div>`).join("");
+$("#open").innerHTML = OPEN.map(([h, b, o, ty]) => `<div class="open-item"><div class="what">${esc(h)}<span class="desc">${esc(b)}</span>${ty ? `<div class="tags"><span class="tag t-${ty}">${TYPE_LABEL[ty]}</span></div>` : ""}</div><span class="owner">${esc(o)}</span></div>`).join("");
 
 let active = "All";
 const chips = $("#chips");
