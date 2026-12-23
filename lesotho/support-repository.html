@@ -277,7 +277,7 @@ ol.steps li::before {
   <div class="stats">
     <span><b>23</b> problems and solutions</span>
     <span><b>78</b> requests reviewed</span>
-    <span>6 Oct – 15 Dec 2026</span>
+    <span>6 Oct – 23 Dec 2026</span>
   </div>
 </div>
 
@@ -301,7 +301,7 @@ ol.steps li::before {
   <section aria-labelledby="open-h">
     <div class="section-head">
       <h2 id="open-h">Open points and known limitations</h2>
-      <p>Not solved yet on 15 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
+      <p>Not solved yet on 23 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
     </div>
     <div class="open-list" id="open"></div>
   </section>
@@ -372,7 +372,7 @@ const KB = [
     "Process the resubmitted file normally."
   ],
   note: "A fix now stops the system from creating a TIN for a person who already has one, whatever the applicant answers to the TIN question. Still tell applicants that declaring 'no TIN' when they have one delays approval. On 8 Dec 2026 one file still reached Create TIN because the TIN check did not start while the applicant filled in the form: the solution is the same, send it back. The root cause of the 'already registered in another registration form' message has not been fully explained yet.",
-  cases: [["S04","Solved"],["H28","Solved"],["S39","Pending"],["S46","Pending"],["S10","Solved"]]
+  cases: [["S04","Solved"],["H28","Solved"],["S39","Solved"],["S46","Solved"],["S10","Solved"]]
 },
 {
   id: "4", type: "Config", who: "Support team",
@@ -463,7 +463,7 @@ const KB = [
     "Validate the payment with the correct receipt."
   ],
   note: "A configuration change has been suggested so this no longer needs a developer.",
-  cases: [["S14","Pending"],["S15","Pending"]]
+  cases: [["S14","Solved"],["S15","Solved"]]
 },
 {
   id: "10", type: "Policy", who: "Support team",
@@ -670,12 +670,39 @@ const KB = [
   ],
   note: "Cause on 15 Dec 2026: the rights of 'Any CAS user' had been reset in GDB, so the bot that reads the verification status returned nothing. Do not change the rights of this user without checking with UNCTAD first.",
   cases: [["S52","Solved"]]
+},
+{
+  id: "24", type: "Config", who: "Support team",
+  title: "Licence renewal not visible to accounts officers",
+  symptom: "A licence renewal is waiting in Validate payment, but the accounts officers cannot see it. The Advice form may also have no business name or applicant name.",
+  services: "Renew or close a licence",
+  errors: [],
+  steps: [
+    "Check that the renewal is in the Validate payment role.",
+    "A fix was published on 14 Dec 2026 so that accounts officers see renewals and the Advice form shows the business name and the applicant name.",
+    "If an accounts officer still cannot see the file, ask an admin user to open it in Validate payment and approve it.",
+    "Report the file in DBR Support so the units of the role can be checked in BPA."
+  ],
+  note: "Another file was reported on 17 Dec 2026, after the fix. The units were not configured in BPA yet, so an admin user had to approve it.",
+  cases: [["S51","Solved"],["S57","Solved"]]
+},
+{
+  id: "25", type: "Config", who: "Support team",
+  title: "Company file stuck in BOT Problem Relations",
+  symptom: "The 'Create Relations' step fails. It happens when a director acts for someone else and the company has two or more registered owners.",
+  services: "Register a business (Company)",
+  errors: ["Query[0] more than one match"],
+  steps: [
+    "Open the file in BOT Problem Relations and read the error.",
+    "If it says 'Query[0] more than one match', check whether a director acts for someone else and the company has two or more registered owners.",
+    "The configuration has been corrected, so this should no longer happen. If it does, report the file and the error in DBR Support."
+  ],
+  note: "Cause: the ID number of the person the director acts for was not copied to the hidden field that the bot reads, so the bot received an empty ID number.",
+  cases: [["S59","Solved"]]
 }
 ];
 
 const OPEN = [
-  ["Business ID file shows 'Internal Server Error'", "One file at Review Business ID, reported on 2 Dec 2026. UNCTAD is checking the cause.", "UNCTAD"],
-  ["One sole proprietorship file loops at the RSL step", "The file cannot be processed because it triggers an endless loop in BOT Problem RSL sole proprietorship. The other files reported on 30 Nov 2026 were handled.", "UNCTAD"],
   ["List of activities to use", "OBFC and Licensing need to send UNCTAD the final list of activities the system should use. Until then, no activity is added or changed.", "OBFC + Licensing", "Policy"],
   ["Certificate of Business name lists activities", "OBFC asked for the business name only, like the old certificate. UNCTAD emailed OBFC to confirm the change they want, while advising to keep the certificate as it is. Waiting for OBFC.", "OBFC"],
   ["Industrial licence fees (small / large) still wrong", "Pending with MTIBD (Director of Industry).", "MTIBD", "Policy"],
