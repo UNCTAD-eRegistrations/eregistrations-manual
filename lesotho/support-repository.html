@@ -277,7 +277,7 @@ ol.steps li::before {
   <div class="stats">
     <span><b>23</b> problems and solutions</span>
     <span><b>78</b> requests reviewed</span>
-    <span>6 Oct – 23 Dec 2026</span>
+    <span>6 Oct – 28 Dec 2026</span>
   </div>
 </div>
 
@@ -301,7 +301,7 @@ ol.steps li::before {
   <section aria-labelledby="open-h">
     <div class="section-head">
       <h2 id="open-h">Open points and known limitations</h2>
-      <p>Not solved yet on 23 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
+      <p>Not solved yet on 28 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
     </div>
     <div class="open-list" id="open"></div>
   </section>
@@ -699,6 +699,22 @@ const KB = [
   ],
   note: "Cause: the ID number of the person the director acts for was not copied to the hidden field that the bot reads, so the bot received an empty ID number.",
   cases: [["S59","Solved"]]
+},
+{
+  id: "26", type: "Config", who: "Support team + UNCTAD",
+  title: "Renewed licence certificate is empty",
+  symptom: "The licence renewal was approved and the licence was issued, but the certificate has no content.",
+  services: "Renew or close a licence",
+  errors: [],
+  steps: [
+    "Open the certificate and check that it is really empty.",
+    "The configuration has been corrected, so new renewals should get the right certificate.",
+    "For a licence already issued with an empty certificate, submit the renewal application again on behalf of the applicant.",
+    "Process the new application and check that the certificate is complete.",
+    "If a new renewal still gives an empty certificate, report the file in DBR Support."
+  ],
+  note: "Cause: the wrong certificate layout was used for renewals. It was corrected in December 2026.",
+  cases: [["S58","Solved"]]
 }
 ];
 
