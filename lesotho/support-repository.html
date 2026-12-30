@@ -277,7 +277,7 @@ ol.steps li::before {
   <div class="stats">
     <span><b>23</b> problems and solutions</span>
     <span><b>78</b> requests reviewed</span>
-    <span>6 Oct – 28 Dec 2026</span>
+    <span>6 Oct – 30 Dec 2026</span>
   </div>
 </div>
 
@@ -301,7 +301,7 @@ ol.steps li::before {
   <section aria-labelledby="open-h">
     <div class="section-head">
       <h2 id="open-h">Open points and known limitations</h2>
-      <p>Not solved yet on 28 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
+      <p>Not solved yet on 30 Dec 2026. Tell applicants what to expect and do not raise them again unless something new happens.</p>
     </div>
     <div class="open-list" id="open"></div>
   </section>
@@ -554,8 +554,8 @@ const KB = [
     "Ask the user to log out and in again, and confirm the access works.",
     "If the role is assigned but does not show in the user's list, check that a file is waiting in that role. The file may still be at an earlier step, for example Validate inspection before Validate trading."
   ],
-  note: "Access to Statistics currently requires admin rights; this is to be discussed with the OBFC director. The 'Dashboard' role also opens the applicant side, identity verification and registry data correction. A request to separate report rights from processing rights, and for stronger password rules, is open.",
-  cases: [["H17","Solved"],["H20","Solved"],["S25","Solved"],["S43","Pending"]]
+  note: "Access to Statistics currently requires admin rights; this is to be discussed with the OBFC director. The 'Dashboard' role also opens the applicant side, identity verification and registry data correction. A request to separate report rights from processing rights is open.",
+  cases: [["H17","Solved"],["H20","Solved"],["S25","Solved"],["S43","Solved"]]
 },
 {
   id: "16", type: "Config", who: "UNCTAD",
@@ -715,6 +715,24 @@ const KB = [
   ],
   note: "Cause: the wrong certificate layout was used for renewals. It was corrected in December 2026.",
   cases: [["S58","Solved"]]
+},
+{
+  id: "27", type: "Config", who: "Officer + Support team",
+  title: "RSL error: Marital Status is required for registration",
+  symptom: "A sole proprietor file is stuck in the Bot Problem RSL sole proprietorship role because the marital status was not saved with the application.",
+  services: "Register a business (SP)",
+  errors: ["Automatic validation failed: Sole Trader: Marital Status is required for registration."],
+  steps: [
+    "Open the file in the Bot Problem RSL sole proprietorship role.",
+    "In the Data tab, check 'Owners TIN availability check'. If it is empty, the marital status was not saved with the application.",
+    "Do not approve the file: the same error will come back.",
+    "In the Processing tab, click 'Request corrections'.",
+    "Ask the applicant to open the Owner tab, clear the National ID number, click outside the field, then type the number again.",
+    "The 'Marital status' block appears when no TIN is found for this ID. Ask the applicant to fill it in and submit the application again.",
+    "If the block does not appear or the error comes back, report the file in DBR Support."
+  ],
+  note: "Cause: the business type was changed in the guide after the form was filled in. This emptied the TIN check and removed the marital status. Since 11 Dec 2026 the form cannot be submitted while the TIN check is empty, so only older applications should be affected.",
+  cases: [["S55","Solved"]]
 }
 ];
 
